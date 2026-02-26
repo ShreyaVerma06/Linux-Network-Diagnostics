@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NetDiag Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg"></div>
+    <header class="topbar">
+      <div class="wrap">
+        <div class="brand">
+          <div class="logo">ND</div>
+          <div class="title">
+            <div class="name">NetDiag</div>
+            <div class="subtitle">Advanced network diagnostics dashboard</div>
+          </div>
+        </div>
+        <div class="meta" id="meta"></div>
+      </div>
+    </header>
+
+    <main class="wrap main">
+      <section class="card">
+        <div class="card-h">
+          <div>
+            <div class="card-title">Run a diagnostic</div>
+            <div class="card-sub">Select checks, enter a target, and run.</div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-ghost" id="btnPresetHost">Preset: 8.8.8.8</button>
+            <button class="btn btn-primary" id="btnRun">
+              <span class="dot" id="runDot"></span>
+              Run
+            </button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <label class="field">
+            <span>Target host / IP</span>
+            <input id="host" placeholder="example.com or 8.8.8.8" />
+            <small>Used for ping, DNS, TCP scan, and HTTP/S checks.</small>
+          </label>
+
+          <label class="field">
+            <span>Ports (optional)</span>
+            <input id="ports" placeholder='e.g. "22,80,443" or "1-1024"' />
+            <small>Only used when “TCP port scan” is enabled.</small>
+          </label>
+        </div>
+
+        <div class="checks">
+          <div class="checks-col">
+            <div class="checks-title">Core network</div>
+            <label class="check"><input type="checkbox" id="ping" checked /> Ping (latency + jitter)</label>
+            <label class="check"><input type="checkbox" id="dns" checked /> DNS resolution</label>
+            <label class="check"><input type="checkbox" id="scan" /> TCP port scan (timed)</label>
+          </div>
+          <div class="checks-col">
+            <div class="checks-title">Application layer</div>
+            <label class="check"><input type="checkbox" id="http" /> HTTP check (port 80)</label>
+            <label class="check"><input type="checkbox" id="https" /> HTTPS + TLS check (port 443)</label>
+            <label class="check">
+              <input type="checkbox" id="scan_default" checked />
+              Include TCP scan when HTTP/S is enabled
+            </label>
+          </div>
+          <div class="checks-col">
+            <div class="checks-title">Scan settings</div>
+            <label class="field">
+              <span>Concurrency</span>
+              <input id="concurrency" placeholder="e.g. 100" />
+              <small>Maximum parallel TCP connections (default: 100).</small>
+            </label>
+          </div>
+        </div>
+
+        <div class="hint">
+          Tip: On macOS, some commands may require extra permissions. Run the dashboard from your normal Terminal
+          (not a restricted sandbox) for the most accurate results.
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-h">
+          <div>
+            <div class="card-title">Results</div>
+            <div class="card-sub">Statuses and important metrics first; raw outputs are collapsible.</div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-ghost" id="btnCopyJson">Copy JSON</button>
+          </div>
+        </div>
+
+        <div id="summary" class="summary"></div>
+        <div id="details" class="details"></div>
+      </section>
+
+      <footer class="footer">
+        <span>Local dashboard for <code>netdiag.py</code>.</span>
+        <span class="sep">•</span>
+        <span>API: <code>/api/diagnose</code></span>
+      </footer>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
+
